@@ -31,6 +31,10 @@ def main():
     if not result.success:
         raise SystemExit("dbt run failed")
 
+    result = dbt.invoke(["test"])
+    if not result.success:
+        raise SystemExit("dbt test failed")
+
     result = dbt.invoke(["docs", "generate"])
     if not result.success:
         raise SystemExit("dbt docs generate failed")
