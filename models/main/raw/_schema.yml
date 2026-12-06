@@ -5,3 +5,10 @@ models:
     columns:
       - name: date
       - name: holiday_name
+
+  - name: raw_kyureki
+    columns:
+      - name: date
+      - name: lunar_month
+      - name: lunar_day
+      - name: is_lunar_leap_month

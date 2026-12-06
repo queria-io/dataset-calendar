@@ -2,20 +2,24 @@ $schema: https://tabledoc.queria.io/schemas/dataset/v1.json
 name: calendar
 title: 日本の暦データ
 description: |-
-  1955 年から 2027 年までの日本の暦を 1 日 1 行にまとめ、祝日・振替休日・曜日・会計年度・和暦を付けたデータセットです。
+  1955 年から 2027 年までの日本の暦を 1 日 1 行にまとめ、祝日・振替休日・曜日・会計年度・和暦・旧暦・六曜を付けたデータセットです。
 
-  出典：内閣府「国民の祝日について」の祝日データを加工して作成。
+  出典：内閣府「国民の祝日について」の祝日データを加工して作成。旧暦と六曜は、天体暦ライブラリ PyEphem で求めた朔と中気から天保暦の規則で計算しています。
 image: cover.png
 topics:
   - カレンダー
   - 祝日
   - 和暦
+  - 旧暦
+  - 六曜
   - 日付
 synonyms:
   - 祝日カレンダー
   - 営業日
   - 日付マスタ
   - 和暦変換
+  - 暦注
+  - 大安
 language: ja
 licenses:
   - JP-GOV-STD-2.0
@@ -23,6 +27,9 @@ sources:
   - id: gaiyou
     title: 国民の祝日について（内閣府）
     url: https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html
+  - id: pyephem
+    title: PyEphem（天体暦計算ライブラリ）
+    url: https://rhodesmill.org/pyephem/
 contributors:
   - id: cao
     title: 内閣府

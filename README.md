@@ -1,11 +1,12 @@
 # 日本の暦
 
-1955 年から 2027 年までの日本の暦を 1 日 1 行にまとめ、祝日・振替休日・曜日・会計年度・和暦を付けたデータセットです。営業日数の計算や、日付の列を持つテーブルとの結合に使えます。
+1955 年から 2027 年までの日本の暦を 1 日 1 行にまとめ、祝日・振替休日・曜日・会計年度・和暦・旧暦・六曜を付けたデータセットです。営業日数の計算や、日付の列を持つテーブルとの結合に使えます。
 
 ## 出典と利用条件
 
 - [内閣府「国民の祝日について」](https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html)の祝日データを加工して作成しています（CC BY、出典: 内閣府）
 - 日付は DuckDB の generate_series で生成しています
+- 旧暦と六曜は、天体暦ライブラリ [PyEphem](https://rhodesmill.org/pyephem/) で求めた朔と中気から天保暦の規則で計算しています。2004〜2027 年の朔 297 件と中気 288 件は、[国立天文台の暦要項](https://eco.mtk.nao.ac.jp/koyomi/yoko/)の時刻と 1 分以内で一致することを確かめています
 
 ## テーブル
 
@@ -23,6 +24,9 @@
 | `is_weekday` | 土日祝でない日か |
 | `fiscal_year` / `fiscal_quarter` | 会計年度（4 月始まり） / 四半期（Q1=4〜6 月） |
 | `wareki_era` / `wareki_year` / `wareki_label` | 元号 / 和暦年 / 表記（例: 令和2年） |
+| `lunar_month` / `lunar_day` | 旧暦の月（1〜12） / 日（1〜30）。閏月は前の月と同じ数 |
+| `is_lunar_leap_month` | 旧暦の閏月か |
+| `rokuyo` | 六曜（大安・赤口・先勝・友引・先負・仏滅） |
 
 ## 使い方
 
@@ -34,10 +38,21 @@ FROM calendar.calendar.day
 WHERE fiscal_year = 2025 AND is_weekday;
 ```
 
+大安の日の件数を月別に数える:
+
+```sql
+SELECT month, count(*) AS taian_days
+FROM calendar.calendar.day
+WHERE year = 2026 AND rokuyo = '大安'
+GROUP BY month
+ORDER BY month;
+```
+
 営業日の数え方は [営業日・祝日を SQL で扱う](docs/business-days.md) にあります。
 
 ## 注意
 
 - `is_holiday` は国民の祝日だけで、振替休日を含みません。休日かどうかは `is_sat_sun_holiday` で判定してください
 - 年末年始などの企業の休業日は含みません
+- 旧暦は月の数を冬至の月から数える天保暦の規則で決めています。六曜は旧暦の月と日の和を 6 で割った余りで決め、閏月は前の月と同じ数で数えます
 - 2027 年より後の日付はありません

@@ -1,17 +1,25 @@
-"""祝日 CSV 取得 + dbt ビルド + メタデータ生成パイプライン。"""
+"""祝日 CSV 取得 + 旧暦の計算 + dbt ビルド + メタデータ生成パイプライン。"""
 
+import csv
 import urllib.request
+from datetime import date
 from pathlib import Path
 
 from dbt.cli.main import dbtRunner
 
+import kyureki
+
 CSV_URL = "https://www8.cao.go.jp/chosei/shukujitsu/syukujitsu.csv"
 WORK_DIR = Path(".queria")
 CSV_PATH = WORK_DIR / "holidays.csv"
+KYUREKI_PATH = WORK_DIR / "kyureki.csv"
+KYUREKI_START = date(1955, 1, 1)
+KYUREKI_END = date(2027, 12, 31)
 
 
 def main():
     _download_holidays()
+    _write_kyureki()
 
     dbt = dbtRunner()
 
@@ -37,6 +45,24 @@ def _download_holidays() -> None:
     CSV_PATH.write_text(text, encoding="utf-8")
     lines = text.strip().splitlines()
     print(f"  holidays.csv: {len(lines) - 1} holidays downloaded")
+
+
+def _write_kyureki() -> None:
+    """カレンダーの全期間の旧暦（月・日・閏月）を計算して保存する。"""
+    lunar, notes = kyureki.build(KYUREKI_START, KYUREKI_END)
+    days = (KYUREKI_END - KYUREKI_START).days + 1
+    if len(lunar) != days:
+        raise SystemExit(f"旧暦が {len(lunar)} 日分しか無い（期待 {days} 日）")
+    WORK_DIR.mkdir(exist_ok=True)
+    with KYUREKI_PATH.open("w", encoding="utf-8", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow(["date", "lunar_month", "lunar_day", "is_lunar_leap_month"])
+        for d in sorted(lunar):
+            v = lunar[d]
+            writer.writerow([d.isoformat(), v.month, v.day, str(v.is_leap_month).lower()])
+    print(f"  kyureki.csv: {len(lunar)} days calculated")
+    for note in notes:
+        print(f"  note: {note}")
 
 
 if __name__ == "__main__":
