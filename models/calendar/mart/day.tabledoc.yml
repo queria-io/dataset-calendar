@@ -1,19 +1,23 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
 title: 日本の暦データ
 description: |-
-  1955 年から 2027 年までの日本の暦を 1 日 1 行で持つマスタです。祝日名・振替休日・曜日・平日判定・会計年度・和暦を付けています。
+  1955 年から 2027 年までの日本の暦を 1 日 1 行で持つマスタです。祝日名・振替休日・曜日・平日判定・会計年度・和暦・旧暦・六曜を付けています。
 
   - is_holiday は国民の祝日だけで、振替休日を含みません。休日の判定には is_sat_sun_holiday を使ってください
   - 会計年度は 4 月始まりです
+  - 旧暦は天保暦の規則で計算した値です。閏月は月の数が前の月と同じで、is_lunar_leap_month が true になります
 topics:
   - カレンダー
   - 祝日
   - 和暦
+  - 旧暦
+  - 六曜
   - 日付
 primary_key:
   - date
 sources:
   - gaiyou
+  - pyephem
 columns:
   - name: date
     title: 日付
@@ -65,3 +69,15 @@ columns:
   - name: wareki_label
     title: 和暦ラベル
     description: '例: 令和2年'
+  - name: lunar_month
+    title: 旧暦の月
+    description: 1〜12。閏月は前の月と同じ数
+  - name: lunar_day
+    title: 旧暦の日
+    description: 1〜30。朔の日が1日
+  - name: is_lunar_leap_month
+    title: 閏月フラグ
+    description: 旧暦の閏月か
+  - name: rokuyo
+    title: 六曜
+    description: 大安/赤口/先勝/友引/先負/仏滅。旧暦の月と日の和を6で割った余りで決める

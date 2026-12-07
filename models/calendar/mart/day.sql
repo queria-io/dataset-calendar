@@ -11,12 +11,21 @@ holidays as (
     from {{ ref('stg_holidays') }}
 ),
 
+kyureki as (
+    select * from {{ ref('stg_kyureki') }}
+),
+
 joined as (
     select
         d.date,
-        h.holiday_name as raw_holiday_name
+        h.holiday_name as raw_holiday_name,
+        k.lunar_month,
+        k.lunar_day,
+        k.is_lunar_leap_month,
+        k.rokuyo
     from date_spine d
     left join holidays h on d.date = h.date
+    left join kyureki k on d.date = k.date
 )
 
 select
@@ -83,6 +92,12 @@ select
         when date < DATE '1989-01-08' then '昭和' || (year(date) - 1925) || '年'
         when date < DATE '2019-05-01' then '平成' || (year(date) - 1988) || '年'
         else '令和' || (year(date) - 2018) || '年'
-    end as wareki_label
+    end as wareki_label,
+
+    -- 旧暦・六曜
+    lunar_month::INTEGER as lunar_month,
+    lunar_day::INTEGER as lunar_day,
+    is_lunar_leap_month::BOOLEAN as is_lunar_leap_month,
+    rokuyo::VARCHAR as rokuyo
 
 from joined
