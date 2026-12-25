@@ -3,6 +3,10 @@ description: 内閣府の「国民の祝日」CSVの生データ（祝日・振�
 hidden: true
 columns:
   - name: date
-    description: 日付
+    description:
+      ja: 日付
+      en: Date
   - name: holiday_name
-    description: 祝日名（振替休日は「休日」と記載）
+    description:
+      ja: 祝日名（振替休日は「休日」と記載）
+      en: Holiday name (substitute holidays are listed as "休日")
