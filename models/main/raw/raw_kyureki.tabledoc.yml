@@ -3,10 +3,18 @@ description: 天体暦から計算した旧暦（天保暦の規則）の月・�
 hidden: true
 columns:
   - name: date
-    description: 日付
+    description:
+      ja: 日付
+      en: Date
   - name: lunar_month
-    description: 旧暦の月（1〜12）。閏月は前の月と同じ数
+    description:
+      ja: 旧暦の月（1〜12）。閏月は前の月と同じ数
+      en: Month in the old lunisolar calendar (1 to 12). A leap month has the same number as the preceding month
   - name: lunar_day
-    description: 旧暦の日（1〜30）
+    description:
+      ja: 旧暦の日（1〜30）
+      en: Day in the old lunisolar calendar (1 to 30)
   - name: is_lunar_leap_month
-    description: 閏月か
+    description:
+      ja: 閏月か
+      en: Whether it is a leap month

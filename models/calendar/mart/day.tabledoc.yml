@@ -20,64 +20,140 @@ sources:
   - pyephem
 columns:
   - name: date
-    title: 日付
+    title:
+      ja: 日付
+      en: Date
     description: 1955-01-01〜2027-12-31
   - name: year
-    title: 年
+    title:
+      ja: 年
+      en: Year
   - name: month
-    title: 月
+    title:
+      ja: 月
+      en: Month
   - name: day
-    title: 日
+    title:
+      ja: 日
+      en: Days
   - name: weekday_code
-    title: 曜日コード
-    description: 'ISO 8601: 月曜=1〜日曜=7'
+    title:
+      ja: 曜日コード
+      en: Day of the week code
+    description:
+      ja: 'ISO 8601: 月曜=1〜日曜=7'
+      en: 'ISO 8601: Monday=1 to Sunday=7'
   - name: weekday
-    title: 曜日
-    description: 月曜日〜日曜日
+    title:
+      ja: 曜日
+      en: Day of week
+    description:
+      ja: 月曜日〜日曜日
+      en: 月曜日 (Monday) to 日曜日 (Sunday)
   - name: is_holiday
-    title: 祝日フラグ
-    description: 国民の祝日 (振替休日を含まない)
+    title:
+      ja: 祝日フラグ
+      en: National holiday flag
+    description:
+      ja: 国民の祝日 (振替休日を含まない)
+      en: National holiday (not including substitute holidays)
   - name: holiday_name
-    title: 祝日名
-    description: 祝日でない場合はNULL
+    title:
+      ja: 祝日名
+      en: National holiday name
+    description:
+      ja: 祝日でない場合はNULL
+      en: NULL if not a national holiday
   - name: is_substitute_holiday
-    title: 振替休日フラグ
+    title:
+      ja: 振替休日フラグ
+      en: Substitute holiday flag
   - name: is_sat
-    title: 土曜フラグ
+    title:
+      ja: 土曜フラグ
+      en: Saturday flag
   - name: is_sun
-    title: 日曜フラグ
+    title:
+      ja: 日曜フラグ
+      en: Sunday flag
   - name: is_sat_sun
-    title: 土日フラグ
+    title:
+      ja: 土日フラグ
+      en: Weekend flag
   - name: is_sat_sun_holiday
-    title: 土日祝フラグ
-    description: 土曜・日曜・祝日・振替休日のいずれか
+    title:
+      ja: 土日祝フラグ
+      en: Weekend or national holiday flag
+    description:
+      ja: 土曜・日曜・祝日・振替休日のいずれか
+      en: Any of Saturday, Sunday, national holiday or substitute holiday
   - name: is_weekday
-    title: 平日フラグ
-    description: 土日祝でない日
+    title:
+      ja: 平日フラグ
+      en: Weekday flag
+    description:
+      ja: 土日祝でない日
+      en: Day that is not a Saturday, Sunday or holiday
   - name: fiscal_year
-    title: 会計年度
-    description: '4月始まり (例: 2020-03-31 → 2019)'
+    title:
+      ja: 会計年度
+      en: Fiscal year
+    description:
+      ja: '4月始まり (例: 2020-03-31 → 2019)'
+      en: Fiscal year starting in April (e.g. 2020-03-31 → 2019)
   - name: fiscal_quarter
-    title: 会計四半期
-    description: Q1=4〜6月, Q2=7〜9月, Q3=10〜12月, Q4=1〜3月
+    title:
+      ja: 会計四半期
+      en: Fiscal quarter
+    description:
+      ja: Q1=4〜6月, Q2=7〜9月, Q3=10〜12月, Q4=1〜3月
+      en: Q1=April to June, Q2=July to September, Q3=October to December, Q4=January to March
   - name: wareki_era
-    title: 和暦元号
-    description: 明治/大正/昭和/平成/令和
+    title:
+      ja: 和暦元号
+      en: Japanese calendar era
+    description:
+      ja: 明治/大正/昭和/平成/令和
+      en: 明治/大正/昭和/平成/令和 (Meiji/Taisho/Showa/Heisei/Reiwa)
   - name: wareki_year
-    title: 和暦年
-    description: 元号内の年数
+    title:
+      ja: 和暦年
+      en: Japanese calendar year
+    description:
+      ja: 元号内の年数
+      en: Year number within the era
   - name: wareki_label
-    title: 和暦ラベル
-    description: '例: 令和2年'
+    title:
+      ja: 和暦ラベル
+      en: Japanese calendar label
+    description:
+      ja: '例: 令和2年'
+      en: e.g. 令和2年
   - name: lunar_month
-    title: 旧暦の月
-    description: 1〜12。閏月は前の月と同じ数
+    title:
+      ja: 旧暦の月
+      en: Lunar calendar month
+    description:
+      ja: 1〜12。閏月は前の月と同じ数
+      en: 1 to 12. A leap month has the same number as the preceding month
   - name: lunar_day
-    title: 旧暦の日
-    description: 1〜30。朔の日が1日
+    title:
+      ja: 旧暦の日
+      en: Lunar calendar day
+    description:
+      ja: 1〜30。朔の日が1日
+      en: 1 to 30. The day of the new moon is day 1
   - name: is_lunar_leap_month
-    title: 閏月フラグ
-    description: 旧暦の閏月か
+    title:
+      ja: 閏月フラグ
+      en: Leap month flag
+    description:
+      ja: 旧暦の閏月か
+      en: Whether it is a leap month in the old lunisolar calendar
   - name: rokuyo
-    title: 六曜
-    description: 大安/赤口/先勝/友引/先負/仏滅。旧暦の月と日の和を6で割った余りで決める
+    title:
+      ja: 六曜
+      en: Rokuyo
+    description:
+      ja: 大安/赤口/先勝/友引/先負/仏滅。旧暦の月と日の和を6で割った余りで決める
+      en: 大安/赤口/先勝/友引/先負/仏滅 (Taian/Shakko/Sensho/Tomobiki/Senbu/Butsumetsu). Determined by the remainder of the sum of the lunisolar month and day divided by 6
