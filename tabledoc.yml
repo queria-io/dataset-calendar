@@ -1,6 +1,8 @@
 $schema: https://tabledoc.queria.io/schemas/dataset/v1.json
 name: calendar
-title: 日本の暦データ
+title:
+  ja: 日本の暦データ
+  en: Japanese calendar data
 description: |-
   1955 年から 2027 年までの日本の暦を 1 日 1 行にまとめ、祝日・振替休日・曜日・会計年度・和暦・旧暦・六曜を付けたデータセットです。
 
@@ -44,4 +46,6 @@ spatial_coverage:
 update_frequency: yearly
 schemas:
   - name: main
-    title: メイン
+    title:
+      ja: メイン
+      en: Main

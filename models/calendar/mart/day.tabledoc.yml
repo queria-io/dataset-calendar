@@ -1,5 +1,7 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 日本の暦データ
+title:
+  ja: 日本の暦データ
+  en: Japanese calendar data
 description: |-
   1955 年から 2027 年までの日本の暦を 1 日 1 行で持つマスタです。祝日名・振替休日・曜日・平日判定・会計年度・和暦・旧暦・六曜を付けています。
 
