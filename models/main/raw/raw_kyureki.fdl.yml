@@ -1,4 +1,5 @@
-$schema: https://tabledoc.queria.io/schemas/table/v1.json
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: main.raw_kyureki
 description: 天体暦から計算した旧暦（天保暦の規則）の月・日・閏月
 hidden: true
 columns:
