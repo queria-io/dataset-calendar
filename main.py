@@ -1,11 +1,10 @@
 """祝日 CSV 取得 + 旧暦の計算 + dbt ビルド + メタデータ生成パイプライン。"""
 
 import csv
+import os
 import urllib.request
 from datetime import date
 from pathlib import Path
-
-from dbt.cli.main import dbtRunner
 
 import kyureki
 
@@ -17,19 +16,36 @@ KYUREKI_START = date(1955, 1, 1)
 KYUREKI_END = date(2027, 12, 31)
 
 
-def main():
+def prepare_inputs():
     _download_holidays()
     _write_kyureki()
 
+
+def inputs():
+    return {"raw_holidays": CSV_PATH, "raw_kyureki": KYUREKI_PATH}
+
+
+def main() -> None:
+    from dbt.cli.main import dbtRunner
+
+    if os.getenv("FDL_DBT_PREPARED") != "1":
+        prepare_inputs()
     dbt = dbtRunner()
 
     result = dbt.invoke(["deps"])
     if not result.success:
         raise SystemExit("dbt deps failed")
 
-    result = dbt.invoke(["run"])
-    if not result.success:
-        raise SystemExit("dbt run failed")
+    selected = None
+    if Path("shared/scripts/dbt_select.py").exists():
+        from shared.scripts.dbt_select import selection
+
+        selected = selection(inputs())
+    print("dbt selection:", selected if selected is not None else "all")
+    if selected != []:
+        args = ["--select", *selected] if selected else []
+        if not dbt.invoke(["run", *args]).success:
+            raise SystemExit("dbt run failed")
 
     result = dbt.invoke(["test"])
     if not result.success:
