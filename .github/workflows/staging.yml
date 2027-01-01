@@ -2,6 +2,10 @@ name: Verify staging publish
 on:
   workflow_dispatch:
     inputs:
+      declared_inputs:
+        description: 入力宣言を使い、初回公開・変更なし・SQL変更後の再公開を検証する
+        type: boolean
+        default: false
       full_build:
         description: 全表を公開し、変更なし・SQL変更・入力変更を検証する
         type: boolean
@@ -17,7 +21,8 @@ jobs:
     uses: queria-io/dataset-shared/.github/workflows/sync.yml@main
     with:
       staging_check: true
-      staging_full: ${{ inputs.full_build }}
+      staging_inputs: ${{ inputs.declared_inputs }}
+      staging_full: ${{ inputs.full_build && !inputs.declared_inputs }}
     secrets:
       STG_ACCESS_CLIENT_ID: ${{ secrets.STG_ACCESS_CLIENT_ID }}
       STG_ACCESS_CLIENT_SECRET: ${{ secrets.STG_ACCESS_CLIENT_SECRET }}
