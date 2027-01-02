@@ -88,3 +88,43 @@ JOIN calendar.calendar.day c ON s.date = c.date
 GROUP BY ALL
 ORDER BY c.year, c.month;
 ```
+
+## 祝日と休日を年別・日別に調べる
+
+[内閣府の一覧](https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html)で「休日」となる日を、振替休日と国民の休日に分けます。単なる土日は一覧から除きます。
+
+```sql
+SELECT date, holiday_name, is_substitute_holiday, is_citizens_holiday
+FROM calendar.calendar.day
+WHERE year = 2026 AND (is_holiday OR is_substitute_holiday OR is_citizens_holiday)
+ORDER BY date;
+```
+
+特定の日を調べるときは、通常の平日も返すように日付だけを指定します。
+
+```sql
+SELECT date, is_holiday, holiday_name, is_substitute_holiday, is_citizens_holiday, is_weekday
+FROM calendar.calendar.day
+WHERE date = DATE '2026-09-22';
+```
+
+2026 年 9 月 22 日は前後が祝日のため、国民の休日です。振替休日と平日のフラグは false です。収録期間外は 0 行になるので、平日と決めつけないでください。
+
+Python の queria パッケージでは、年別と日別の検索で同じ接続を使えます。
+
+```python
+import queria
+
+with queria.connect() as conn:
+    holidays = conn.sql("""
+        SELECT date, holiday_name, is_substitute_holiday, is_citizens_holiday
+        FROM calendar.calendar.day
+        WHERE year = 2026 AND (is_holiday OR is_substitute_holiday OR is_citizens_holiday)
+        ORDER BY date
+    """).fetchall()
+    day = conn.sql("""
+        SELECT date, holiday_name, is_substitute_holiday, is_citizens_holiday
+        FROM calendar.calendar.day
+        WHERE date = DATE '2026-09-22'
+    """).fetchall()
+```

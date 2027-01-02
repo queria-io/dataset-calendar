@@ -6,7 +6,7 @@ title:
 description: |-
   1955 年から 2027 年までの日本の暦を 1 日 1 行で持つマスタです。祝日名・振替休日・曜日・平日判定・会計年度・和暦・旧暦・六曜を付けています。
 
-  - is_holiday は国民の祝日だけで、振替休日を含みません。休日の判定には is_sat_sun_holiday を使ってください
+  - is_holiday は国民の祝日だけで、振替休日・国民の休日を含みません。休日の判定には is_sat_sun_holiday を使ってください
   - 会計年度は 4 月始まりです
   - 旧暦は天保暦の規則で計算した値です。閏月は月の数が前の月と同じで、is_lunar_leap_month が true になります
 topics:
@@ -58,8 +58,8 @@ columns:
       ja: 祝日フラグ
       en: National holiday flag
     description:
-      ja: 国民の祝日 (振替休日を含まない)
-      en: National holiday (not including substitute holidays)
+      ja: 国民の祝日 (振替休日・国民の休日を含まない)
+      en: National holiday (excluding substitute and bridge holidays)
   - name: holiday_name
     title:
       ja: 祝日名
@@ -71,6 +71,9 @@ columns:
     title:
       ja: 振替休日フラグ
       en: Substitute holiday flag
+    description:
+      ja: 祝日法第3条第2項の休日。内閣府の一覧にない日は NULL
+      en: Substitute holiday under Article 3(2). NULL on dates absent from the source.
   - name: is_sat
     title:
       ja: 土曜フラグ
@@ -88,8 +91,8 @@ columns:
       ja: 土日祝フラグ
       en: Weekend or national holiday flag
     description:
-      ja: 土曜・日曜・祝日・振替休日のいずれか
-      en: Any of Saturday, Sunday, national holiday or substitute holiday
+      ja: 土曜・日曜・祝日・振替休日・国民の休日のいずれか
+      en: Any of Saturday, Sunday, national holiday, substitute holiday or bridge holiday
   - name: is_weekday
     title:
       ja: 平日フラグ
@@ -160,3 +163,10 @@ columns:
     description:
       ja: 大安/赤口/先勝/友引/先負/仏滅。旧暦の月と日の和を6で割った余りで決める
       en: 大安/赤口/先勝/友引/先負/仏滅 (Taian/Shakko/Sensho/Tomobiki/Senbu/Butsumetsu). Determined by the remainder of the sum of the lunisolar month and day divided by 6
+  - name: is_citizens_holiday
+    title:
+      ja: 国民の休日フラグ
+      en: Bridge holiday flag
+    description:
+      ja: 祝日法第3条第3項の休日（前後が国民の祝日）
+      en: Holiday between two national holidays under Article 3(3).

@@ -53,3 +53,6 @@ models:
         data_type: BOOLEAN
       - name: rokuyo
         data_type: VARCHAR
+      - name: is_citizens_holiday
+        data_type: BOOLEAN
+        data_tests: [not_null]

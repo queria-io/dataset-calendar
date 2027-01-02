@@ -26,6 +26,18 @@ joined as (
     from date_spine d
     left join holidays h on d.date = h.date
     left join kyureki k on d.date = k.date
+),
+
+-- 祝日法第3条第2項。日曜の祝日から、次の「国民の祝日」でない日を求める。
+-- 2006年までは翌日だけが対象。休日の追加はせず、内閣府の「休日」を分類する。
+substitutes as (
+    select case
+        when date < date '2007-01-01' then date + 1
+        else min(date) filter (where raw_holiday_name is null or raw_holiday_name = '休日')
+            over (order by date rows between 1 following and unbounded following)
+    end as substitute_date
+    from joined
+    qualify isodow(date) = 7 and raw_holiday_name <> '休日'
 )
 
 select
@@ -53,7 +65,9 @@ select
     case when raw_holiday_name is not null and raw_holiday_name != '休日'
         then raw_holiday_name
     end as holiday_name,
-    raw_holiday_name = '休日' as is_substitute_holiday,
+    case when raw_holiday_name is not null
+        then raw_holiday_name = '休日' and substitute_date is not null
+    end as is_substitute_holiday,
 
     -- 曜日フラグ
     isodow(date) = 6 as is_sat,
@@ -98,6 +112,10 @@ select
     lunar_month::INTEGER as lunar_month,
     lunar_day::INTEGER as lunar_day,
     is_lunar_leap_month::BOOLEAN as is_lunar_leap_month,
-    rokuyo::VARCHAR as rokuyo
+    rokuyo::VARCHAR as rokuyo,
+
+    -- 祝日法第3条第3項。第2項以外の「休日」は前後が祝日であることをテストする。
+    coalesce(raw_holiday_name = '休日' and substitute_date is null, false) as is_citizens_holiday
 
 from joined
+left join substitutes on date = substitute_date
