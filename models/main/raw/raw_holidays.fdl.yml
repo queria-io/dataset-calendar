@@ -1,6 +1,6 @@
 $schema: https://fdl.queria.io/schemas/table/v1.json
 table: main.raw_holidays
-description: 内閣府の「国民の祝日」CSVの生データ（祝日・振替休日を含む）
+description: 内閣府の「国民の祝日」CSVの生データ（祝日・振替休日・国民の休日を含む）
 hidden: true
 columns:
   - name: date
@@ -9,5 +9,5 @@ columns:
       en: Date
   - name: holiday_name
     description:
-      ja: 祝日名（振替休日は「休日」と記載）
-      en: Holiday name (substitute holidays are listed as "休日")
+      ja: 祝日名（振替休日・国民の休日は「休日」と記載）
+      en: Holiday name (substitute and bridge holidays are listed as "休日")
